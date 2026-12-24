@@ -7,12 +7,12 @@ const onGenerateSubmit = (e) => {
     const url = document.getElementById('url').value;
     const size = document.getElementById('size').value;
 
-    console.log(url, size);
-
     if(url === ''){
         alert('Please enter a URL')
     }
     else{
+        // Remove the last code, so a second click does not stack a new one under it.
+        qr.innerHTML = '';
         showSpinner();
 
         
@@ -30,8 +30,8 @@ const onGenerateSubmit = (e) => {
 const generateQRCode = ( url, size) => {
     const  qrcode = new QRCode('qrcode', {
         text: url,
-        width: size,
-        height: size
+        width: Number(size),
+        height: Number(size)
     })
 };
 
